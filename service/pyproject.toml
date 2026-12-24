@@ -1,0 +1,20 @@
+[project]
+name = "miso-anomaly-service"
+version = "1.0.0"
+description = "Сервис результатов и прогнозов: аномалии цен на электроэнергию MISO"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+ignore = ["RUF001", "RUF002", "RUF003"]  # русские буквы в строках и комментариях
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["fastapi.Depends", "fastapi.Query"]

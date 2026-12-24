@@ -1,0 +1,15 @@
+**/__pycache__
+**/*.pyc
+.env
+.env.*
+!.env.example
+.venv*
+venv
+*.db
+.pytest_cache
+.ruff_cache
+tests
+Dockerfile
+compose.yaml
+.dockerignore
+README.md

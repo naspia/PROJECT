@@ -1,0 +1,33 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-miso}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Задайте POSTGRES_PASSWORD в .env}
+      POSTGRES_DB: ${POSTGRES_DB:-miso}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  api:
+    build: .
+    environment:
+      MISO_DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-miso}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-miso}
+      MISO_JWT_SECRET: ${MISO_JWT_SECRET:?Задайте MISO_JWT_SECRET в .env}
+      MISO_JWT_TTL_MINUTES: ${MISO_JWT_TTL_MINUTES:-60}
+      MISO_ADMIN_USERNAME: ${MISO_ADMIN_USERNAME:-admin}
+      MISO_ADMIN_PASSWORD: ${MISO_ADMIN_PASSWORD:?Задайте MISO_ADMIN_PASSWORD в .env}
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  db-data:
